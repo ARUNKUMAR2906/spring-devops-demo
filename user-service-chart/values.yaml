@@ -1,3 +1,5 @@
+fullnameOverride: user-service
+
 replicaCount: 1
 
 image:
@@ -5,19 +7,16 @@ image:
   tag: latest
   pullPolicy: Never
 
+container:
+  port: 8080
+
 serviceAccount:
   create: false
   name: ""
 
 service:
   type: ClusterIP
-  port: 8080
-
-ingress:
-  enabled: false
-
-httpRoute:
-  enabled: false
+  port: 80
 
 resources: {}
 
